@@ -20,6 +20,44 @@
       <section>
         <h1>Do Better</h1>
       </section>
+
+      <section id="leaderboard">
+        <label for="filter">Filter:</label>
+        <select
+          name="filter"
+          id="filter"
+          hx-get="/leaderboard"
+          hx-trigger="change"
+          hx-target="#leaderboard-rows"
+          hx-select="#leaderboard-rows"
+          hx-swap="outerHTML"
+        >
+          <option value="all" selected>All</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Points</th>
+              <th>Difficulty</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-rows">
+            <tr th:each="entry : ${scores}">
+              <td th:text="${entry.username}">Jane Dow</td>
+              <td th:text="${entry.score}">420</td>
+              <td th:text="${entry.difficulty}">hard</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(scores)}">
+              <td colspan="3">No scores yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
     </main>
     <footer th:replace="~{fragments/footer :: footer}"></footer>
   </body>

@@ -18,9 +18,27 @@
     ></header>
     <main class="container">
       <section>
-        <h1>Htmx Demo</h1>
-        <div id="parent-div"></div>
-        <a th:href="@{/game}" hx:post="/game">Start Game</a>
+        <h1>Welcome</h1>
+        <div id="parent-div">
+          <form hx-post="/game" hx-swap="outerHTML">
+            <label for="diff">Choose a difficulty:</label>
+            <select name="diff" id="diff">
+              <option value="none" selected>none</option>
+              <option value="easy">easy</option>
+              <option value="medium">medium</option>
+              <option value="hard">hard</option>
+            </select>
+
+            <label for="game">Choose a game mode:</label>
+            <select name="game" id="game">
+              <option value="none" selected>none</option>
+              <option value="sprite">sprite</option>
+              <option value="cry">cry</option>
+            </select>
+
+            <button type="submit">Start Game</button>
+          </form>
+        </div>
       </section>
     </main>
     <footer th:replace="~{fragments/footer :: footer}"></footer>

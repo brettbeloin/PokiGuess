@@ -1,0 +1,51 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+  <head>
+    <title>PokiGuess</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" th:href="@{/css/app.css}" type="text/css" />
+    <script src="https://unpkg.com/htmx.org@2.0.1"></script>
+  </head>
+  <body>
+    <main class="container">
+      <section>
+        <h1>Welcome</h1>
+        <div>
+          <p>Sign up</p>
+          <form
+            hx-post="/account/signup"
+            hx-target="#signup-result"
+            hx-swap="innerHTML"
+          >
+            <label for="username">Username:</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              maxlength="100"
+              autocomplete="username"
+              required
+            />
+
+            <label for="password">Password:</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="new-password"
+              required
+            />
+
+            <button type="submit">Sign up</button>
+          </form>
+          <div id="signup-result"></div>
+
+          <p>Already have an account?</p>
+          <a th:href="@{/account}">Sign in</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -13,4 +13,9 @@ public class SignIn {
     public String Sign(Model model) {
         return "signin";
     }
+
+    @GetMapping("/signup")
+    public String signUp(Model model) {
+        return "signup";
+    }
 }

@@ -20,6 +20,27 @@
       <section>
         <h1>Guess that Pokemon!</h1>
       </section>
+
+      <section id="preview">
+        <h2>Sprite Preview</h2>
+        <img id="pokemon-sprite" src="" alt="Pokemon silhouette" />
+      </section>
+
+      <section id="guess">
+        <form hx-post="/game/guess" hx-target="#guess-result" hx-swap="innerHTML">
+          <label for="guess-input">Who's that Pokemon?</label>
+          <input
+            type="text"
+            id="guess-input"
+            name="guess"
+            placeholder="Enter your guess"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Guess</button>
+        </form>
+        <div id="guess-result"></div>
+      </section>
     </main>
     <footer th:replace="~{fragments/footer :: footer}"></footer>
   </body>

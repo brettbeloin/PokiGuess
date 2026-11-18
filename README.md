@@ -40,11 +40,12 @@ docker compose up --build --force-recreate -d
 - [x] Set up project
   - [x] File structure
   - [x] Add to GitHub
-- [ ] Set basic UI elements for the four pages:
-  - [ ] Sign-in page 
-  - [ ] Start page
-  - [ ] Game page
-  - [ ] Leaderboard
+- [x] Set basic UI elements for the five pages:
+  - [x] Sign-in page 
+  - [x] Sign-up page 
+  - [x] Start page
+  - [x] Game page
+  - [x] Leaderboard
 
 ### Week Two: Users
 - [ ] Set up authentication for user accounts
