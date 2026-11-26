@@ -13,4 +13,8 @@
   <div id="account">
     <a th:href="@{/account}">Account</a>
   </div>
+
+  <form th:action="@{/account/logout}" method="post">
+    <button>Sign out</button>
+  </form>
 </header>

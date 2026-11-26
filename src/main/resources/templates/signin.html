@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <link rel="stylesheet" th:href="@{/css/app.css}" type="text/css" />
-    <script src="https://unpkg.com/htmx.org@2.0.1"></script>
   </head>
   <body>
     <main class="container">
@@ -14,11 +13,11 @@
         <h1>Welcome</h1>
         <div>
           <p>Sign in</p>
-          <form
-            hx-post="/account/signin"
-            hx-target="#signin-result"
-            hx-swap="innerHTML"
-          >
+          <!-- Spring Security handles this POST itself (SecurityConfig.formLogin) -->
+          <form th:action="@{/account/signin}" method="post">
+            <p th:if="${param.error}">Wrong username or password.</p>
+            <p th:if="${param.logout}">You have been signed out.</p>
+
             <label for="username">Username:</label>
             <input
               type="text"
@@ -39,7 +38,6 @@
 
             <button type="submit">Sign in</button>
           </form>
-          <div id="signin-result"></div>
 
           <p>Don't have an account?</p>
           <a th:href="@{/account/signup}">Sign up</a>

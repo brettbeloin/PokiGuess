@@ -66,6 +66,24 @@
             <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
 
+                <!-- Spring Security: the filter chain, BCrypt -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <!-- jakarta.validation: @Valid, @NotBlank, @Size, ... (Hibernate Validator does the checking) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <!-- Test helpers for Spring Security (e.g. @WithMockUser) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+
     </dependencies>
 
     <build>

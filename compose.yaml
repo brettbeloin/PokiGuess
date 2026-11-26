@@ -8,6 +8,10 @@ services:
       - SPRING_DATASOURCE_USERNAME=user
       - SPRING_DATASOURCE_PASSWORD=pokiepass
       - MONGO_HOST=mongo
+      # The image has no src/ folder, so use the templates/static files packaged in the jar.
+      - SPRING_THYMELEAF_PREFIX=classpath:/templates/
+      - SPRING_THYMELEAF_CACHE=true
+      - SPRING_WEB_RESOURCES_STATIC_LOCATIONS=classpath:/static/
     ports:
       - "8080:8080"
     depends_on:
