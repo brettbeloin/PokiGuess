@@ -24,18 +24,18 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/leaderboard", "/account", "/account/signup",
+                .requestMatchers("/", "/game/**", "/leaderboard", "/account/signup",
                                  "/css/**", "/images/**", "/error").permitAll()
                 .anyRequest().authenticated())              // everything else (e.g. /game) needs a login
             .formLogin(form -> form
-                .loginPage("/account")                      // GET shows your signin.html
+                .loginPage("/")                      // GET shows your signin.html
                 .loginProcessingUrl("/account/signin")      // the form POSTs here; Spring checks the password
-                .defaultSuccessUrl("/", true)               // success → back to index
-                .failureUrl("/account?error")               // wrong password → sign-in page with ?error
+                .defaultSuccessUrl("/game/select", true)               // success → back to index
+                .failureUrl("/?error")               // wrong password → sign-in page with ?error
                 .permitAll())
             .logout(logout -> logout
                 .logoutUrl("/account/logout")
-                .logoutSuccessUrl("/"));
+                .logoutSuccessUrl("/?logout"));
         return http.build();
     }
 

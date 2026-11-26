@@ -7,16 +7,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("/")
+@RequestMapping("/game")
 public class HomeController {
-    @GetMapping("/")
+    @GetMapping("/select")
     public String home(Model model) {
         model.addAttribute("projName", "PokiGuess");
-        model.addAttribute("heading", "Home");
-        return "index";
+        model.addAttribute("heading", "Select Screen");
+        return "selectScreen";
     }
 
-    @PostMapping("/game")
+    @PostMapping("")
     public String clicked(Model model) {
         return "game";
     }

@@ -5,40 +5,45 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-    />
-    <script src="https://unpkg.com/htmx.org@2.0.1"></script>
+    <link rel="stylesheet" th:href="@{/css/app.css}" type="text/css" />
   </head>
   <body>
-    <header
-      th:replace="~{fragments/header :: header}"
-      th:text="${heading}"
-    ></header>
     <main class="container">
       <section>
         <h1>Welcome</h1>
-        <div id="parent-div">
-          <form hx-post="/game" hx-swap="outerHTML">
-            <label for="diff">Choose a difficulty:</label>
-            <select name="diff" id="diff">
-              <option value="easy" selected>easy</option>
-              <option value="medium">medium</option>
-              <option value="hard">hard</option>
-            </select>
+        <div>
+          <p>Sign in</p>
+          <form th:action="@{/account/signin}" method="post">
+            <p th:if="${param.error}">Wrong username or password.</p>
+            <p th:if="${param.logout}">You have been signed out.</p>
 
-            <label for="game">Choose a game mode:</label>
-            <select name="game" id="game">
-              <option value="sprite" selected>sprite</option>
-              <option value="cry">cry</option>
-            </select>
+            <label for="username">Username:</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              autocomplete="username"
+              required
+            />
 
-            <button type="submit">Start Game</button>
+            <label for="password">Password:</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+
+            <button type="submit">Sign in</button>
           </form>
+          <p>Don't have an account?</p>
+          <a th:href="@{/account/signup}">Sign up</a>
         </div>
+
+        <p>Play without an account.</p>
+        <a th:href="@{/game/select}">Play as guest</a>
       </section>
     </main>
-    <footer th:replace="~{fragments/footer :: footer}"></footer>
   </body>
 </html>

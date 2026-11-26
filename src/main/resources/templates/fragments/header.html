@@ -5,16 +5,16 @@
   <p>[[${heading}]]</p>
   <nav>
     <ul>
-      <li><a th:href="@{/}">Home</a></li>
+      <li><a th:href="@{/game/select}">Home</a></li>
       <li><a th:href="@{/leaderboard}">Leader Board</a></li>
     </ul>
   </nav>
 
-  <div id="account">
-    <a th:href="@{/account}">Account</a>
-  </div>
-
-  <form th:action="@{/account/logout}" method="post">
+  <form
+    sec:authorize="isAuthenticated()"
+    th:action="@{/account/logout}"
+    method="post"
+  >
     <button>Sign out</button>
   </form>
 </header>

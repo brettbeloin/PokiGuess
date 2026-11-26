@@ -1,14 +1,14 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  lang="en"
+>
   <head>
     <title>PokiGuess</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-    />
     <script src="https://unpkg.com/htmx.org@2.0.1"></script>
   </head>
   <body>
@@ -27,7 +27,11 @@
       </section>
 
       <section id="guess">
-        <form hx-post="/game/guess" hx-target="#guess-result" hx-swap="innerHTML">
+        <form
+          hx-post="/game/guess"
+          hx-target="#guess-result"
+          hx-swap="innerHTML"
+        >
           <label for="guess-input">Who's that Pokemon?</label>
           <input
             type="text"

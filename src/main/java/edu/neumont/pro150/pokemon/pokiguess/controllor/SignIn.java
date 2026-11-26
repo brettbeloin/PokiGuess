@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
  * method for it. This class only shows the two pages and creates new accounts.
  */
 @Controller
-@RequestMapping("/account")
+@RequestMapping("/")
 public class SignIn {
 
     // Spring creates these and passes them into the constructor ("dependency injection")
@@ -35,15 +35,15 @@ public class SignIn {
 
     @GetMapping("")
     public String Sign(Model model) {
-        return "signin";
+        return "index";
     }
 
-    @GetMapping("/signup")
+    @GetMapping("/account/signup")
     public String signUp(Model model) {
         return "signup";
     }
 
-    @PostMapping("/signup")
+    @PostMapping("/account/signup")
     public String doSignUp(
             @Valid @ModelAttribute LoginReq form,
             BindingResult errors, // must come RIGHT AFTER the @Valid parameter
@@ -62,6 +62,6 @@ public class SignIn {
 
         userRepo.save(new User(form.username().trim(), passwordEncoder.encode(form.password()), "USER"));
         request.login(form.username().trim(), form.password()); // signs them in right away
-        return "redirect:/";
+        return "redirect:/game/select";
     }
 }

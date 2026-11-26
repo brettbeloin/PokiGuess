@@ -1,0 +1,47 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  lang="en"
+>
+  <head>
+    <title>PokiGuess</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="https://unpkg.com/htmx.org@2.0.1"></script>
+  </head>
+  <body>
+    <header
+      th:replace="~{fragments/header :: header}"
+      th:text="${heading}"
+    ></header>
+    <main class="container">
+      <section>
+        <h1 sec:authorize="isAuthenticated()">
+          Welcome, <span sec:authentication="name"></span>
+        </h1>
+        <h1 sec:authorize="!isAuthenticated()">Welcome, guest</h1>
+        <div id="parent-div">
+          <form th:action="@{/game}" method="post" hx-swap="outerHTML">
+            <label for="diff">Choose a difficulty:</label>
+            <select name="diff" id="diff">
+              <option value="easy" selected>easy</option>
+              <option value="medium">medium</option>
+              <option value="hard">hard</option>
+            </select>
+
+            <label for="game">Choose a game mode:</label>
+            <select name="game" id="game">
+              <option value="sprite" selected>sprite</option>
+              <option value="cry">cry</option>
+            </select>
+
+            <button type="submit">Start Game</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </body>
+</html>
