@@ -10,11 +10,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <script src="https://unpkg.com/htmx.org@2.0.1"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
   </head>
   <body>
     <header
       th:replace="~{fragments/header :: header}"
-      th:text="${heading}"
+      <!-- th:text="${heading}" -->
     ></header>
     <main class="container">
       <section>
@@ -35,6 +39,24 @@
             <select name="game" id="game">
               <option value="sprite" selected>sprite</option>
               <option value="cry">cry</option>
+            </select>
+
+            <label for="gen">Select a Generation</label>
+            <select name="gen" id="gen">
+              <option value="1" selected>Generation 1</option>
+              <option
+                th:each="i : ${#numbers.sequence(2, 9)}"
+                th:value="${i}"
+                th:text="'Generation ' + ${i}"
+              ></option>
+            </select>
+
+            <label for="only_gen"
+              >Do you want only Pokemon from this generation?</label
+            >
+            <select name="only_gen" id="only_gen">
+              <option value="true" selected>Yes</option>
+              <option value="false">No</option>
             </select>
 
             <button type="submit">Start Game</button>

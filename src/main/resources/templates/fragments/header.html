@@ -1,5 +1,5 @@
 <header th:fragment="header" id="header">
-  <link rel="stylesheet" href="css/app.css" type="text/css" />
+  <link rel="stylesheet" th:href="@{/css/app.css}" type="text/css" />
 
   <h1>[[${projName}]]</h1>
   <p>[[${heading}]]</p>
