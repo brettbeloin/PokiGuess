@@ -6,16 +6,40 @@ import org.springframework.data.annotation.Id;
 
 /**
  * GamePlay
- * POKIAPI convertion:
-     * name = name
-     * sprite = sprites.front_default
-     * silhouette_sprite = convert sprite to silhouette_sprite
-     * cry = cries.latest
- * key: field name = api name
+ * <p>
+ * Mapping between internal fields and PokéAPI endpoints:
+ *
+ * <table class="striped">
+ * <caption>Field to API Name Mapping</caption>
+ * <thead>
+ * <tr>
+ * <th scope="col">Field Name</th>
+ * <th scope="col">API Name</th>
+ * </tr>
+ * </thead>
+ * <tbody>
+ * <tr>
+ * <th scope="row">{@code name}</th>
+ * <td>{@code name}</td>
+ * </tr>
+ * <tr>
+ * <th scope="row">{@code sprite}</th>
+ * <td>{@code sprites.front_default}</td>
+ * </tr>
+ * <tr>
+ * <th scope="row">{@code silhouette_sprite}</th>
+ * <td>convert sprite</td>
+ * </tr>
+ * <tr>
+ * <th scope="row">{@code cry}</th>
+ * <td>{@code cries.latest}</td>
+ * </tr>
+ * </tbody>
+ * </table>
  */
 @Document(collection = "Pokemon")
 public class PokemonDoc {
-    @Id 
+    @Id
     String ID;
 
     String name;
@@ -28,7 +52,7 @@ public class PokemonDoc {
 
     int pokedex_id;
 
-    public PokemonDoc(String name, String sprite, String silhouette_sprite, String cry, int pokedex_id){
+    public PokemonDoc(String name, String sprite, String silhouette_sprite, String cry, int pokedex_id) {
         this.name = name;
         this.sprite = sprite;
         this.silhouette_sprite = silhouette_sprite;
