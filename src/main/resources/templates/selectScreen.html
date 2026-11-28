@@ -30,15 +30,15 @@
           <form th:action="@{/game}" method="post" hx-swap="outerHTML">
             <label for="diff">Choose a difficulty:</label>
             <select name="diff" id="diff">
-              <option value="easy" selected>easy</option>
-              <option value="medium">medium</option>
-              <option value="hard">hard</option>
+              <option value="EASY" selected>easy</option>
+              <option value="MEDIUM">medium</option>
+              <option value="HARD">hard</option>
             </select>
 
             <label for="game">Choose a game mode:</label>
             <select name="game" id="game">
-              <option value="sprite" selected>sprite</option>
-              <option value="cry">cry</option>
+              <option value="SPRITE" selected>sprite</option>
+              <option value="CRY">cry</option>
             </select>
 
             <label for="gen">Select a Generation</label>

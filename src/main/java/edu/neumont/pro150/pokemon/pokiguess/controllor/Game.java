@@ -1,13 +1,20 @@
 package edu.neumont.pro150.pokemon.pokiguess.controllor;
 
+import edu.neumont.pro150.pokemon.pokiguess.data.PokemonRepo;
+import edu.neumont.pro150.pokemon.pokiguess.model.GenerationName;
+import edu.neumont.pro150.pokemon.pokiguess.model.PokemonDoc;
+import edu.neumont.pro150.pokemon.pokiguess.service.PokeAPIService;
+import jakarta.servlet.http.HttpSession;
+import java.security.Principal;
+import java.util.concurrent.ThreadLocalRandom;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.PostMapping;
 
 /**
  * <table class="striped">
@@ -62,6 +69,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 @RequestMapping("/game")
 @ControllerAdvice
 public class Game {
+    final PokeAPIService apiService;
+    final PokemonRepo repo;
+
+    Game(PokeAPIService apiService, PokemonRepo repo) {
+        this.apiService = apiService;
+        this.repo = repo;
+    }
+
     @ModelAttribute("projName")
     public String addAppName() {
         return "PokiGuess";
@@ -80,14 +95,23 @@ public class Game {
     }
 
     @PostMapping("")
-    public String clicked(@RequestParam String diff,
+    public String clicked(
+            @RequestParam String diff,
             @RequestParam String game,
             @RequestParam int gen,
             @RequestParam("only_gen") boolean onlyGen,
-            Model model) {
-        model.addAttribute("projName", "PokiGuess");
+            Model model,
+            Principal principle,
+            HttpSession session) {
         model.addAttribute("heading", "Guess that Pokemon!");
-        // TODO: use diff/game/gen/onlyGen to set up the round
-        return "game";
+
+        GenerationName g = GenerationName.fromId(gen);
+        int first = onlyGen ? g.getOff_set() + 1 : 1; // Johto only: 152, otherwise: 1
+        int last = g.getLimit(); // Johto: 251
+        int dexId = ThreadLocalRandom.current().nextInt(first, last + 1); // random number in [first, last]
+
+        PokemonDoc mystery = repo.findByPokedexID(dexId).orElseThrow();
+        session.setAttribute("pokemon", mystery); // this player's round only
+        return "redirect:/game";
     }
 }

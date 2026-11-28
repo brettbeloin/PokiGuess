@@ -1,8 +1,7 @@
 package edu.neumont.pro150.pokemon.pokiguess.model;
 
-import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 /**
  * GamePlay
@@ -46,18 +45,18 @@ public class PokemonDoc {
 
     String sprite;
 
-    String silhouette_sprite;
+    String silhouetteSprite;
 
     String cry;
 
-    int pokedex_id;
+    int pokedexID;
 
-    public PokemonDoc(String name, String sprite, String silhouette_sprite, String cry, int pokedex_id) {
+    public PokemonDoc(String name, String sprite, String silhouetteSprite, String cry, int pokedexID) {
         this.name = name;
         this.sprite = sprite;
-        this.silhouette_sprite = silhouette_sprite;
+        this.silhouetteSprite = silhouetteSprite;
         this.cry = cry;
-        this.pokedex_id = pokedex_id;
+        this.pokedexID = pokedexID;
     }
 
     public String getID() {
@@ -72,16 +71,16 @@ public class PokemonDoc {
         return sprite;
     }
 
-    public String getSilhouette_sprite() {
-        return silhouette_sprite;
+    public String getSilhouetteSprite() {
+        return silhouetteSprite;
     }
 
     public String getCry() {
         return cry;
     }
 
-    public int getPokedex_id() {
-        return pokedex_id;
+    public int getPokedexID() {
+        return pokedexID;
     }
 
     public void setID(String iD) {
@@ -96,15 +95,15 @@ public class PokemonDoc {
         this.sprite = sprite;
     }
 
-    public void setSilhouette_sprite(String silhouette_sprite) {
-        this.silhouette_sprite = silhouette_sprite;
+    public void setSilhouetteSprite(String silhouette_sprite) {
+        this.silhouetteSprite = silhouette_sprite;
     }
 
     public void setCry(String cry) {
         this.cry = cry;
     }
 
-    public void setPokedex_id(int pokedex_id) {
-        this.pokedex_id = pokedex_id;
+    public void setPokedexID(int pokedex_id) {
+        this.pokedexID = pokedex_id;
     }
 }
