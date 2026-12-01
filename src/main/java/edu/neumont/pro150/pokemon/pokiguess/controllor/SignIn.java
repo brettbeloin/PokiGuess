@@ -60,7 +60,7 @@ public class SignIn {
             return "signup";
         }
 
-        userRepo.save(new User(form.username().trim(), passwordEncoder.encode(form.password()), "USER"));
+        userRepo.save(new User(form.username().trim(), passwordEncoder.encode(form.password()), "USER", 0));
         request.login(form.username().trim(), form.password()); // signs them in right away
         return "redirect:/game/select";
     }

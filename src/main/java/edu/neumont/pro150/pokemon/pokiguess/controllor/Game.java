@@ -6,6 +6,8 @@ import edu.neumont.pro150.pokemon.pokiguess.model.PokemonDoc;
 import edu.neumont.pro150.pokemon.pokiguess.service.PokeAPIService;
 import jakarta.servlet.http.HttpSession;
 import java.security.Principal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -83,7 +85,14 @@ public class Game {
     }
 
     @GetMapping("")
-    public String game(Model model) {
+    public String game(Model model, HttpSession session) {
+        model.addAttribute("pokemon", (PokemonDoc) session.getAttribute("pokemon"));
+
+        if ((PokemonDoc) session.getAttribute("pokemon") == null) {
+            System.err.println("There is no silhouetteSprite");
+            return "redirect:/game/select";
+        }
+
         return "game";
     }
 
@@ -104,14 +113,43 @@ public class Game {
             Principal principle,
             HttpSession session) {
         model.addAttribute("heading", "Guess that Pokemon!");
+        List<Integer> given_pokemon = new ArrayList<>();
+        PokemonDoc mystery = null;
+        boolean is_true = false;
 
-        GenerationName g = GenerationName.fromId(gen);
-        int first = onlyGen ? g.getOff_set() + 1 : 1; // Johto only: 152, otherwise: 1
-        int last = g.getLimit(); // Johto: 251
-        int dexId = ThreadLocalRandom.current().nextInt(first, last + 1); // random number in [first, last]
+        do {
+            GenerationName g = GenerationName.fromId(gen);
+            int first = onlyGen ? g.getOff_set() + 1 : 1; // Johto only: 152, otherwise: 1
+            int last = g.getLimit(); // Johto: 251
+            int dexId = ThreadLocalRandom.current().nextInt(first, last + 1); // random number in [first, last]
 
-        PokemonDoc mystery = repo.findByPokedexID(dexId).orElseThrow();
+            if (given_pokemon.size() == last) return "redirect:/game/select";
+
+            if (!given_pokemon.contains(dexId)) {
+                mystery = repo.findByPokedexID(dexId).orElseThrow();
+                given_pokemon.add(dexId);
+                is_true = true;
+            }
+        } while (!is_true);
+
         session.setAttribute("pokemon", mystery); // this player's round only
+
+        return "redirect:/game";
+    }
+
+    @PostMapping("/guess")
+    public String doGuess(@RequestParam String diff, Model model, Principal principal, HttpSession session) {
+        switch (diff) {
+            case "EASY":
+                break;
+            case "MEDIUM":
+                break;
+            case "Hard":
+                break;
+            default:
+                break;
+        }
+
         return "redirect:/game";
     }
 }

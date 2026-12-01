@@ -10,10 +10,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <script src="https://unpkg.com/htmx.org@2.0.1"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-    />
   </head>
   <body>
     <header
@@ -23,15 +19,15 @@
     <main class="container">
       <section id="preview">
         <h2>Sprite Preview</h2>
-        <img id="pokemon-sprite" src="" alt="Pokemon silhouette" />
+        <img
+          id="pokemon-sprite"
+          th:src="'data:image/png;base64,' + ${pokemon.silhouetteSprite}"
+          alt="Pokemon silhouette"
+        />
       </section>
 
       <section id="guess">
-        <form
-          hx-post="/game/guess"
-          hx-target="#guess-result"
-          hx-swap="innerHTML"
-        >
+        <form post="/game/guess" target="#guess-result">
           <label for="guess-input">Who's that Pokemon?</label>
           <input
             type="text"
