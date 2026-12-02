@@ -1,6 +1,8 @@
 package edu.neumont.pro150.pokemon.pokiguess.controllor;
 
 import edu.neumont.pro150.pokemon.pokiguess.data.PokemonRepo;
+import edu.neumont.pro150.pokemon.pokiguess.model.Difficulty;
+import edu.neumont.pro150.pokemon.pokiguess.model.GameState;
 import edu.neumont.pro150.pokemon.pokiguess.model.GenerationName;
 import edu.neumont.pro150.pokemon.pokiguess.model.PokemonDoc;
 import edu.neumont.pro150.pokemon.pokiguess.service.PokeAPIService;
@@ -85,9 +87,10 @@ public class Game {
 
     @GetMapping("")
     public String game(Model model, HttpSession session) {
-        model.addAttribute("pokemon", (PokemonDoc) session.getAttribute("pokemon"));
+        GameState state = (GameState) session.getAttribute("gameInfo");
+        model.addAttribute("pokemon", state);
 
-        if ((PokemonDoc) session.getAttribute("pokemon") == null) {
+        if (state == null) {
             System.err.println("There is no silhouetteSprite");
             return "redirect:/game/select";
         }
@@ -112,35 +115,63 @@ public class Game {
             Principal principle,
             HttpSession session) {
         model.addAttribute("heading", "Guess that Pokemon!");
-        // g_given_pokemon = PopulateTestData(g_given_pokemon, 151); // test to see if array holds corectly
+        GameState game_state = null;
+        foo baz = GenerateDexNumber(gen, onlyGen);
+        PokemonDoc m = g_repo.findByPokedexID(baz.dex_id()).orElseThrow();
 
-        PokemonDoc mystery = null;
-        boolean is_true = false;
+        switch (diff) {
+            case "EASY" -> game_state = new GameState(1, 0, gen, Difficulty.EASY, m, onlyGen);
+            case "MEDIUM" -> game_state = new GameState(1, 0, gen, Difficulty.MEDIUM, m, onlyGen);
+            case "HARD" -> game_state = new GameState(1, 0, gen, Difficulty.HARD, m, onlyGen);
+        }
 
-        do {
-            GenerationName g = GenerationName.fromId(gen);
-            int first = onlyGen ? g.getOff_set() + 1 : 1; // Johto only: 152, otherwise: 1
-            int last = g.getLimit(); // Johto: 251
-            int dexId = ThreadLocalRandom.current().nextInt(first, last + 1); // random number in [first, last]
-                mystery = g_repo.findByPokedexID(dexId).orElseThrow();
-                is_true = true;
-
-            // if (g_given_pokemon.size() == (last - first) + 1) return "redirect:/game/select";
-            //
-            // if (!g_given_pokemon.contains(dexId)) {
-            //     mystery = g_repo.findByPokedexID(dexId).orElseThrow();
-            //     g_given_pokemon.add(dexId);
-            //     is_true = true;
-            // }
-        } while (!is_true);
-
-        session.setAttribute("pokemon", mystery); // this player's round only
+        session.setAttribute("gameInfo", game_state);
 
         return "redirect:/game";
     }
 
     @PostMapping("/guess")
-    public String doGuess(Model model, Principal principal, HttpSession session) {
+    public String doGuess(
+            @RequestParam("guess") String guessed_name, Model model, Principal principal, HttpSession session) {
+        GameState state = (GameState) session.getAttribute("gameInfo");
+        if (state == null) return "redirect:/game/select";
+
+        state.getGame_kown_pokemon().add(state.getGame_current_pokemon().getPokedexID());
+
+        if (guessed_name
+                .toLowerCase()
+                .equals(state.getGame_current_pokemon().getName().toLowerCase())) {
+            System.out.println("Correct");
+            state.setGame_score(state.getGame_score() + 1);
+        }
+
+        if (state.getGame_question_number() == state.getGame_diff().getNum_of_questions()) {
+            System.out.printf("Your score is: %d\n", state.getGame_score());
+            return "redirect:/leaderboard";
+        }
+
+        state.setGame_question_number(state.getGame_question_number() + 1);
+
+        PokemonDoc mystery = null;
+        boolean is_true = false;
+        foo bar;
+
+        // test to see if array holds corectly
+        // state.setGame_kown_pokemon(PopulateTestData(state.getGame_kown_pokemon(), 147));
+
+        do {
+            bar = GenerateDexNumber(state.getGame_gen_number(), state.getGame_only_gen());
+
+            if (state.getGame_kown_pokemon().size() == (bar.last() - bar.first()) + 1) return "redirect:/game/select";
+
+            if (!state.getGame_kown_pokemon().contains(bar.dex_id())) {
+                mystery = g_repo.findByPokedexID(bar.dex_id()).orElseThrow();
+                // state.getGame_kown_pokemon().add(bar.dex_id());
+                state.setGame_current_pokemon(mystery);
+                is_true = true;
+            }
+        } while (!is_true);
+
         return "redirect:/game";
     }
 
@@ -150,5 +181,16 @@ public class Game {
         }
 
         return list;
+    }
+
+    private record foo(int first, int last, int dex_id) {}
+
+    private foo GenerateDexNumber(int gen, boolean onlyGen) {
+        GenerationName g = GenerationName.fromId(gen);
+        int first = onlyGen ? g.getOff_set() + 1 : 1;
+        int last = g.getLimit();
+        int dex_id = ThreadLocalRandom.current().nextInt(first, last + 1);
+
+        return new foo(first, last, dex_id);
     }
 }
