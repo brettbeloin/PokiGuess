@@ -21,8 +21,7 @@ public class PokemonSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        // GenerationName.PALDEA.getLimit()
-        for (int id = 1; id <= GenerationName.KANTO.getLimit(); id++) {
+        for (int id = 1; id <= GenerationName.PALDEA.getLimit(); id++) {
             if (repo.existsByPokedexID(id)) continue; // already saved → no API call
 
             try {

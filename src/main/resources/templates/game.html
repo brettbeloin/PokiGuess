@@ -27,7 +27,7 @@
       </section>
 
       <section id="guess">
-        <form post="/game/guess" target="#guess-result">
+        <form th:action="@{/game/guess}" method="post" hx-swap="outerHTML">
           <label for="guess-input">Who's that Pokemon?</label>
           <input
             type="text"

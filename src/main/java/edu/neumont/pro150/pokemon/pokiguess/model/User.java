@@ -24,7 +24,7 @@ public class User {
     private String passwordHash;
 
     @Column(nullable = false, length = 20)
-    private String role; // "USER" (register) or "ADMIN" (AdminSeeder)
+    private String role; // "USER" (register) or "ADMIN"
 
     @Column(nullable = true)
     private Integer score;

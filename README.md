@@ -52,8 +52,10 @@ docker compose up --build --force-recreate -d
 - [x] User database setup
 
 ### Week Three: Core Development
-- [ ] Pokémon database setup
-
+- [x] Pokémon database setup
+- [x] Convert Images to silhouettes
+- [ ] Set up game scoring system
+- [ ] Set up Leaderboard database and page
 ### Week Four: Hosting
 - [ ] Set up hosting on Azure
 
