@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/leaderboard")
-public class LeaderBoard {
+public class LeaderBoardController {
 
     @GetMapping("")
     public String board(Model model) {

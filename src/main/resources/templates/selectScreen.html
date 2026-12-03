@@ -10,16 +10,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <script src="https://unpkg.com/htmx.org@2.0.1"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-    />
   </head>
   <body>
-    <header
-      th:replace="~{fragments/header :: header}"
-      <!-- th:text="${heading}" -->
-    ></header>
+    <header th:replace="~{fragments/header :: header}"></header>
     <main class="container">
       <section>
         <h1 sec:authorize="isAuthenticated()">
