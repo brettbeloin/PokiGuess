@@ -9,11 +9,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-    />
-    <script src="https://unpkg.com/htmx.org@2.0.1"></script>
+    <link rel="stylesheet" th:href="@{/css/app.css}" type="text/css" />
   </head>
   <body>
     <header
@@ -26,38 +22,37 @@
       </section>
 
       <section id="leaderboard">
-        <label for="filter">Filter:</label>
-        <select
-          name="filter"
-          id="filter"
-          hx-get="/leaderboard"
-          hx-trigger="change"
-          hx-target="#leaderboard-rows"
-          hx-select="#leaderboard-rows"
-          hx-swap="outerHTML"
-        >
-          <option value="all" selected>All</option>
-          <option value="easy">Easy</option>
-          <option value="medium">Medium</option>
-          <option value="hard">Hard</option>
-        </select>
+        <!-- A GET form: the choice goes in the URL (/leaderboard?filter=EASY). No JavaScript, no CSRF needed. -->
+        <form th:action="@{/leaderboard}" method="get">
+          <label for="filter">Filter:</label>
+          <select name="filter" id="filter">
+            <option value="ALL" th:selected="${filter == 'ALL'}">All</option>
+            <option value="EASY" th:selected="${filter == 'EASY'}">Easy</option>
+            <option value="MEDIUM" th:selected="${filter == 'MEDIUM'}">Medium</option>
+            <option value="HARD" th:selected="${filter == 'HARD'}">Hard</option>
+          </select>
+          <button type="submit">Filter</button>
+        </form>
 
         <table>
           <thead>
             <tr>
+              <th>#</th>
               <th>Player</th>
               <th>Points</th>
               <th>Difficulty</th>
             </tr>
           </thead>
           <tbody id="leaderboard-rows">
-            <tr th:each="entry : ${scores}">
+            <!-- rank is a status variable: rank.count is 1, 2, 3, ... -->
+            <tr th:each="entry, rank : ${scores}">
+              <td th:text="${rank.count}">1</td>
               <td th:text="${entry.username}">Jane Dow</td>
               <td th:text="${entry.score}">420</td>
-              <td th:text="${entry.difficulty}">hard</td>
+              <td th:text="${entry.difficulty}">HARD</td>
             </tr>
             <tr th:if="${#lists.isEmpty(scores)}">
-              <td colspan="3">No scores yet</td>
+              <td colspan="4">No scores yet</td>
             </tr>
           </tbody>
         </table>
